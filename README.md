@@ -8,6 +8,8 @@
 | --- | --- | --- |
 | AI 求职助手 | [交互演示](https://su4339785-gif.github.io/portfolio/job-assistant-demo.html) | [job-assistant-demo.html](./job-assistant-demo.html) |
 | MintDesk 内容运营工作台 | [独立交互演示](https://su4339785-gif.github.io/portfolio/mintdesk-demo.html) | [mintdesk-demo.html](./mintdesk-demo.html) |
+| AI 视频工具体验 | [案例分析](https://su4339785-gif.github.io/portfolio/#aigc-case) | — |
+| 真实运营实践 | [用户运营与增长案例](https://su4339785-gif.github.io/portfolio/#operations) | — |
 
 ## 演示数据说明
 
