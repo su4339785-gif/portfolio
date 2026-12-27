@@ -5,12 +5,13 @@
 | 页面 | 在线访问 | 内容 |
 | --- | --- | --- |
 | **个人网页** | [打开个人网页](https://su4339785-gif.github.io/portfolio/) | WorkBuddy 交互式个人简历、教育与实习经历、技能及 PDF 下载 |
-| **作品集** | [打开作品集](https://su4339785-gif.github.io/portfolio/works/#home) | AI 工具演示、产品体验、内容运营与用户增长案例 |
+| **作品集** | [打开作品集](https://su4339785-gif.github.io/portfolio/works/#home) | AI 素材评估、工具演示、内容运营与用户增长案例 |
 
 ## 项目演示
 
 | 项目 | 在线体验 | 示例源码 |
 | --- | --- | --- |
+| **AI 素材质量评估与生产 Workflow** | [交互评估原型](https://su4339785-gif.github.io/portfolio/works/aigc-strategy.html) | [aigc-strategy.html](./works/aigc-strategy.html) |
 | AI 求职助手 | [交互演示](https://su4339785-gif.github.io/portfolio/job-assistant-demo.html) | [job-assistant-demo.html](./job-assistant-demo.html) |
 | MintDesk 内容运营工作台 | [独立交互演示](https://su4339785-gif.github.io/portfolio/mintdesk-demo.html) | [mintdesk-demo.html](./mintdesk-demo.html) |
 | AI 视频工具体验 | [案例分析](https://su4339785-gif.github.io/portfolio/works/#aigc-case) | — |
