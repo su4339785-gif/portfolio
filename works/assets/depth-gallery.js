@@ -20,10 +20,10 @@ function homography(w,h,pts){const uv=[[0,0],[w,0],[w,h],[0,h]],a=[];for(let i=0
 for(const [key,s] of Object.entries(screens)){s.node=el('section',{class:'hall-display','data-station':key,'aria-label':s.label});s.node.style.width=s.w+'px';s.node.style.height=s.h+'px';s.node.style.transform=homography(s.w,s.h,s.quad);cam.append(s.node)}
 const landmarks={
  archive:{x:450,y:165,w:250,h:150,label:'个人经历与运营案例'},
- workflow:{x:658,y:424,w:110,h:82,label:'AI 工作流体验'}
+ workflow:{x:648,y:420,w:250,h:150,label:'AI 工作流体验'}
 };
 const bookLand=el('button',{class:'landmark bookland','aria-label':'靠近经历与运营案例'},'<span>01 · 经历与洞察</span>');
-const workLand=el('button',{class:'landmark workland','aria-label':'靠近 AI 工作台'},'<div class="work-holo"><small>INTERACTIVE LAB</small><i></i><b>AI WORKFLOW</b><i></i><small>AI 求职助手 · MintDesk</small></div><span>02 · AI 工作台</span>');
+const workLand=el('button',{class:'landmark workland','aria-label':'靠近 AI 工作台'},'<div class="work-holo"><div class="work-holo-top"><small>INTERACTIVE LAB</small><strong>AI 工作台</strong></div><div class="work-holo-apps"><div class="work-holo-app"><b>AI 求职助手</b><div class="mini-rows"><i></i><i></i><i></i></div><small>岗位 · 匹配 · 生成</small></div><div class="work-holo-app"><b>MintDesk</b><div class="mini-cards"><i></i><i></i><i></i></div><small>选题 · 制作 · 复盘</small></div></div><div class="work-holo-path"><i></i><em>目标 · 输入 · 审核 · 反馈</em><i></i></div></div><span>02 · AI 工作台</span>');
 const floor=el('button',{class:'landmark floorwalk','aria-label':'沿光轨向前靠近实验台'},'<i></i><span>沿光轨前进</span>');floor.onclick=()=>approach('front');cam.append(bookLand,workLand,floor);
 bookLand.onclick=()=>visitLandmark('archive');workLand.onclick=()=>visitLandmark('workflow');
 let loc='inner', focus='overview', filmIndex=0,pairIndex=0,postIndex=-1,pageIndex=0,walkToken=0,moveTimer=0;
