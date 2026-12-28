@@ -1,6 +1,8 @@
 (()=> {
 'use strict';
 const E=window.galleryEvidence, posts=E.posts,pairs=E.pairs;
+// Clearly distinguish the first exploratory clip from the prompt-iteration result.
+for(const sample of samples){if(sample.id==='01'){sample.title='运动鞋 · 初版（迭代记录）';sample.review='初版探索样片：鞋体材质与多角度展示已呈现，观察到鞋带运动偏离预期。下一轮细化鞋底贴合与鞋带约束；此片用于展示发现问题的过程。';}else if(sample.id==='02'){sample.title='运动鞋 · 优化版';sample.review='细化鞋带约束、转台与镜头指令后，鞋带状态较稳定，并呈现多个角度；完整360°仍需复核。';}}
 const el=(tag,attrib={},html='')=>{let e=document.createElement(tag);Object.entries(attrib).forEach(([k,v])=>e.setAttribute(k,v));e.innerHTML=html;return e};
 const oldFly=fly,oldHome=home;
 const $g=(id)=>document.getElementById(id);
@@ -28,7 +30,7 @@ const workLand=el('button',{class:'landmark workland','aria-label':'靠近 AI �
 const floor=el('button',{class:'landmark floorwalk','aria-label':'沿光轨向前靠近实验台'},'<i></i><span>沿光轨前进</span>');floor.onclick=()=>approach('front');cam.append(bookLand,workLand,floor);
 bookLand.onclick=()=>visitLandmark('archive');workLand.onclick=()=>visitLandmark('workflow');
 let loc='inner', focus='overview', filmIndex=0,pairIndex=0,postIndex=-1,pageIndex=0,walkToken=0,moveTimer=0;
-const films=[{title:'FORM 01 · 耳机产品动效',poster:'./assets/form01-poster.jpg',thumb:'./assets/form01-thumb.jpg',preview:'./assets/form01-final.mp4',width:1080,height:1920,duration:9.638,review:'原创产品概念；AI 协作 Blender 3D 制作与五类视觉质检迭代。'},...samples.map(x=>({...x,thumb:x.poster}))];
+const films=[{title:'FORM 01 · 耳机产品动效',poster:'./assets/form01-poster.jpg',thumb:'./assets/form01-thumb.jpg',preview:'./assets/form01-final.mp4',width:1080,height:1920,duration:9.638,review:'原创产品概念；AI 协作 Blender 3D 制作与五类视觉质检迭代。'},...['02','03','04','01'].map(id=>samples.find(x=>x.id===id)).filter(Boolean).map(x=>({...x,thumb:x.poster}))];
 function addHit(key){let s=screens[key],b=el('button',{class:'hit','aria-label':'靠近'+s.label},'<span>靠近展台 ↗</span>');b.onclick=()=>approach(key,true);s.node.append(b)}
 function paintLeft(){let s=screens.left;
  if(focus==='left'&&postIndex>=0){let p=posts[postIndex];s.node.innerHTML='<div class="graphic-reading"><img class="page-view" src="'+p.pages[pageIndex]+'" alt="'+htmlEsc(p.title)+' 第 '+(pageIndex+1)+' 页"><div class="read-info"><h3>'+htmlEsc(p.title)+'</h3><p>'+htmlEsc(p.summary)+'</p><p>'+htmlEsc(p.strategy)+'</p><div class="page-nav"><button id="gPrev" '+(pageIndex===0?'disabled':'')+'>← 上页</button><span>'+ (pageIndex+1)+'/'+p.pages.length+'</span><button id="gNext" '+(pageIndex===p.pages.length-1?'disabled':'')+'>下页 →</button></div><button id="gBack">↶ 返回图文墙</button></div></div>';$g('gPrev').onclick=()=>turnPage(-1);$g('gNext').onclick=()=>turnPage(1);$g('gBack').onclick=()=>{postIndex=-1;paintLeft();hudUpdate()};return;}
@@ -37,7 +39,7 @@ function paintLeft(){let s=screens.left;
 }
 function turnPage(n){if(postIndex<0)return;pageIndex=Math.max(0,Math.min(posts[postIndex].pages.length-1,pageIndex+n));paintLeft();hudUpdate()}
 function paintForm(){let p=pairs[pairIndex],s=screens.front;s.node.innerHTML='<div class="screen-form"><p class="comparetitle">FORM 01 / '+htmlEsc(p.label)+'</p><img src="'+p.a+'" alt="'+htmlEsc(p.before)+'"><div class="smallcaption">'+htmlEsc(p.before)+'</div><img src="'+p.b+'" alt="'+htmlEsc(p.after)+'"><div class="smallcaption">'+htmlEsc(p.after)+'</div></div>';if(focus!=='front')addHit('front')}
-function paintRight(auto=false,seek=null){let s=screens.right,p=films[filmIndex];s.node.innerHTML='<div class="screen-cinema"><div class="lead"><em>'+(filmIndex===0?'FORM 01 / ORIGINAL':'SEEDANCE / REAL GENERATION')+'</em><h2>'+htmlEsc(p.title)+'</h2><p>'+htmlEsc(p.review)+'</p><p>'+p.duration.toFixed(2)+' 秒 · '+p.width+' × '+p.height+'</p>'+(filmIndex===0?'<button id="goReview">走进创意实验台 ↗</button>':'<button id="goReview">完整素材质检 ↗</button>')+'</div>'+(focus==='right'?'<video id="hallVideo" controls playsinline muted preload="metadata" poster="'+p.poster+'" src="'+p.preview+'"></video>':'<img class="still" src="'+p.poster+'" alt="'+htmlEsc(p.title)+'">')+'<div class="film-list">'+films.map((f,i)=>'<button data-film-index="'+i+'" class="'+(i===filmIndex?'on':'')+'"><img src="'+f.thumb+'" alt=""><span>'+htmlEsc(f.title)+'</span></button>').join('')+'</div></div>';
+function paintRight(auto=false,seek=null){let s=screens.right,p=films[filmIndex];s.node.innerHTML='<div class="screen-cinema"><div class="lead"><em>'+(filmIndex===0?'FORM 01 / ORIGINAL':p.id==='01'?'SEEDANCE / 初版 · 迭代记录':p.id==='02'?'SEEDANCE / 优化版':'SEEDANCE / REAL GENERATION')+'</em><h2>'+htmlEsc(p.title)+'</h2><p>'+htmlEsc(p.review)+'</p><p>'+p.duration.toFixed(2)+' 秒 · '+p.width+' × '+p.height+'</p>'+(filmIndex===0?'<button id="goReview">走进创意实验台 ↗</button>':'<button id="goReview">完整素材质检 ↗</button>')+'</div>'+(focus==='right'?'<video id="hallVideo" controls playsinline muted preload="metadata" poster="'+p.poster+'" src="'+p.preview+'"></video>':'<img class="still" src="'+p.poster+'" alt="'+htmlEsc(p.title)+'">')+'<div class="film-list">'+films.map((f,i)=>'<button data-film-index="'+i+'" class="'+(i===filmIndex?'on':'')+'"><img src="'+f.thumb+'" alt=""><span>'+htmlEsc(f.title)+'</span></button>').join('')+'</div></div>';
  s.node.querySelectorAll('[data-film-index]').forEach(b=>b.onclick=()=>{filmIndex=+b.dataset.filmIndex;paintRight();hudUpdate()});$g('goReview').onclick=()=>{if(filmIndex===0)approach('front');else openStudio()};if(focus!=='right')addHit('right');else{let v=$g('hallVideo');if(seek!==null)v.addEventListener('loadedmetadata',()=>{v.currentTime=Math.min(seek,v.duration-.03);if(auto)v.play().catch(()=>{})},{once:true});else if(auto)v.play().catch(()=>{});}
 }
 function paint(){paintLeft();paintForm();paintRight()}
@@ -46,8 +48,13 @@ function cameraTransform(view,entry=false){let vw=innerWidth,vh=innerHeight,phon
  if(view in landmarks){const p=landmarks[view];cx=p.x;cy=p.y;z=Math.max(base*1.55,Math.min(vw*.50/p.w,vh*.52/p.h));ty=vh*.43;}
  else if(view!=='overview'){let s=screens[view],xs=s.quad.map(p=>p[0]),ys=s.quad.map(p=>p[1]),sw=Math.max(...xs)-Math.min(...xs),sh=Math.max(...ys)-Math.min(...ys);cx=(Math.max(...xs)+Math.min(...xs))/2;cy=(Math.max(...ys)+Math.min(...ys))/2;
  z=Math.min(vw*(view==='front'?.46:.89)/sw,vh*(phone?(view==='front'?.42:.54):.66)/sh);ty=vh*(phone?.38:.47);if(view==='front'&&!phone)cx+=sw*.45;}
- if(entry)z*=.9;
- return 'translate3d('+(vw/2-cx*z)+'px,'+(ty-cy*z)+'px,0) scale('+z+')';
+ // Keep the entire viewport inside the same artwork, including during a camera pan.
+ // A one-pixel overscan also prevents seams from fractional-pixel rounding.
+ z=Math.max(z,(vw+2)/1672,(vh+2)/941);
+ const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+ const tx=clamp(vw/2-cx*z,vw+1-1672*z,-1);
+ const dy=clamp(ty-cy*z,vh+1-941*z,-1);
+ return 'translate3d('+tx+'px,'+dy+'px,0) scale('+z+')';
 }
 function move(view){cam.style.transform=cameraTransform(view);hall.dataset.view=view}
 function hashFor(view){const h=view==='overview'||view in landmarks?'home':screens[view].id;history.replaceState(null,'','#'+h)}
@@ -84,7 +91,7 @@ let swipe=null;hall.addEventListener('pointerdown',e=>{if(e.target.closest('butt
 let wheelTime=0;window.addEventListener('wheel',e=>{if(detailOpen||e.target.closest('video,button,#hallAside,#stage,#fullStudio')||Math.abs(e.deltaY)<20||Date.now()-wheelTime<1400)return;if(loc==='lobby'&&!room&&e.deltaY>0){wheelTime=Date.now();begin()}else if(loc==='inner'){wheelTime=Date.now();if(e.deltaY>0)approach('front');else goBack()}},{passive:true});
 window.addEventListener('resize',()=>{if(loc==='inner'){cam.style.transition='none';move(focus);requestAnimationFrame(()=>cam.style.transition='')}});
  // Keep the mentor's direct access and ensure the quick-view first card is the actual featured film.
-const oldFast=renderFast;renderFast=function(){oldFast();lab.querySelectorAll('[data-film]').forEach(b=>b.onclick=()=>{filmIndex=+b.dataset.film+1;approach('right')});};
+const oldFast=renderFast;renderFast=function(){oldFast();lab.querySelectorAll('[data-film]').forEach(b=>b.onclick=()=>{filmIndex=films.findIndex(f=>f.id===samples[+b.dataset.film].id);approach('right')});};
 // All three actual public workflow demos share the single AI exhibit.
 let workChoice=0;
 renderWorkflow=function(){
