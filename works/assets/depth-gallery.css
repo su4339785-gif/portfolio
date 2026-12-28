@@ -115,3 +115,14 @@ body.single-mode #stage{background:linear-gradient(135deg,#1b192ddb,#161325ea);b
 .work-holo-path{display:flex;align-items:center;gap:6px;justify-content:center}
 .work-holo-path i{width:13%;height:1px;background:#b4f0d1a0;box-shadow:0 0 8px #e0ffe6}
 .work-holo-path em{font-style:normal;font-size:9px;color:#c6efdf;white-space:nowrap}
+
+.work-holo-apps{grid-template-columns:repeat(3,1fr);gap:4px}
+.work-holo-app{padding:5px 4px;min-width:0}
+.work-holo-app b{font-size:10.5px;white-space:nowrap}
+.work-holo-app small{font-size:8px;white-space:nowrap}
+.holo-aigc{background:#a5e5c225;border-color:#b3efd180}
+.holo-aigc .mini-rows i{background:linear-gradient(90deg,#c6ffd0a9 35%,#c7d8e13d 35%)}
+.workflow-three{flex-wrap:wrap;gap:12px}
+.workflow-three .work-strategy{margin-left:auto;font-size:11px;color:#e2cba9;text-decoration:none}
+.workflow-three .work-strategy:hover{color:#fff2d5}
+@media(max-width:760px){.workflow-three{gap:9px}.workflow-three button{font-size:11px}.workflow-three .work-strategy{margin-left:0;font-size:10px}}

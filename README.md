@@ -1,25 +1,35 @@
-# 纪淑媛｜个人网页与作品集
+# 纪淑媛 · Tree
 
-## 在线入口
+**AI 产品与用户运营实践 | 内容创意 · 工作流 · 用户增长**
 
-| 页面 | 在线访问 | 内容 |
-| --- | --- | --- |
-| **个人网页** | [打开个人网页](https://su4339785-gif.github.io/portfolio/) | WorkBuddy 交互式个人简历、教育与实习经历、技能及 PDF 下载 |
-| **轨道艺术馆作品集** | [打开轨道艺术馆](https://su4339785-gif.github.io/portfolio/works/#home) | 交互式展馆：AIGC 影像质检、FORM 01 创意迭代、图文设计、AI 工作流和运营案例 |
-| **用户运营作品集（原版）** | [打开用户运营作品集](https://su4339785-gif.github.io/portfolio/works/user-operations.html#home) | 原版 AI 素材评估、工具演示、内容运营与用户增长案例 |
+湖南大学公共管理硕士在读。在这里记录我从真实需求出发，使用 AI 工具探索内容生产、用户体验与流程优化的实践。
 
-## 项目演示
+[**进入轨道艺术馆作品集 →**](https://su4339785-gif.github.io/portfolio/works/#home)　·　[个人网页 / 经历与简历](https://su4339785-gif.github.io/portfolio/)　·　[GitHub 主页](https://github.com/su4339785-gif)
 
-| 项目 | 在线体验 | 示例源码 |
-| --- | --- | --- |
-| **FORM 01 耳机产品动效** | [成片与五类真实迭代档案](https://su4339785-gif.github.io/portfolio/works/form01.html) | AI 协作编程与原创 3D 动效 |
-| **图文内容运营作品** | [公开图文素材选摘](https://su4339785-gif.github.io/portfolio/works/graphics.html) | AI 求职图文系列 |
-| **AI 素材质量评估与生产 Workflow** | [交互评估原型](https://su4339785-gif.github.io/portfolio/works/aigc-strategy.html) | [aigc-strategy.html](./works/aigc-strategy.html) |
-| AI 求职助手 | [交互演示](https://su4339785-gif.github.io/portfolio/job-assistant-demo.html) | [job-assistant-demo.html](./job-assistant-demo.html) |
-| MintDesk 内容运营工作台 | [独立交互演示](https://su4339785-gif.github.io/portfolio/mintdesk-demo.html) | [mintdesk-demo.html](./mintdesk-demo.html) |
-| AIGC 素材评估与生产策略 | [质量评估原型](https://su4339785-gif.github.io/portfolio/works/aigc-strategy.html) · [Seedance 实测](https://su4339785-gif.github.io/portfolio/works/seedance-sample.html) · [历史体验](https://su4339785-gif.github.io/portfolio/works/user-operations.html#aigc-case) | — |
-| 真实运营实践 | [用户运营与增长案例](https://su4339785-gif.github.io/portfolio/works/user-operations.html#ops/study) | — |
+[![轨道艺术馆 · 交互式作品集](./works/assets/inner-gallery.webp)](https://su4339785-gif.github.io/portfolio/works/#home)
 
-## 演示数据说明
+## 代表作品
 
-本仓库仅展示公开作品及脱敏交互演示。演示使用虚构或示例数据，不导入私人投递记录，不要求任何平台账号，不自动提交申请或发布内容。
+### AIGC 素材与内容生产
+
+- [**FORM 01 耳机产品动效**](https://su4339785-gif.github.io/portfolio/works/form01.html)：原创产品概念，AI 协作 3D 动效制作，五类真实问题的迭代与复核。
+- [**Seedance 影像实测与素材质检**](https://su4339785-gif.github.io/portfolio/works/seedance-sample.html)：四条生成素材与抽帧观察。
+- [**AIGC 素材质量评估与生产 Workflow**](https://su4339785-gif.github.io/portfolio/works/aigc-strategy.html)：质量评估、问题归因和工作流原型。
+- [**小红书图文作品**](https://su4339785-gif.github.io/portfolio/works/graphics.html)：个人运营账号已发布的四篇图文素材选摘。
+
+### AI 工具与工作流
+
+- [**AIGC 素材审核工作台**](https://su4339785-gif.github.io/portfolio/works/#home)：进入展馆的 AI 工作台首个项目，体验抽帧、规格预检、人工审核与反馈演练。
+- [**AI 求职助手**](https://su4339785-gif.github.io/portfolio/job-assistant-demo.html)：岗位整理、经历匹配、申请材料与投递跟踪的交互演示。
+- [**MintDesk 内容运营工作台**](https://su4339785-gif.github.io/portfolio/mintdesk-demo.html)：选题、内容制作、发布计划与复盘的交互演示。
+
+### 用户与增长实践
+
+- [**运营案例**](https://su4339785-gif.github.io/portfolio/works/user-operations.html#ops/study)：票星球素材制作、品牌内容合作及独立运营实践。
+- [**四款 AI 视频工具体验**](https://su4339785-gif.github.io/portfolio/works/user-operations.html#aigc-case)：同一创意任务的探索性体验记录。
+
+## 项目索引
+
+[用户运营作品集（原版）](https://su4339785-gif.github.io/portfolio/works/user-operations.html#home) · [AI 求职助手示例源码](./job-assistant-demo.html) · [MintDesk 示例源码](./mintdesk-demo.html) · [素材评估原型源码](./works/aigc-strategy.html)
+
+> 这里展示公开作品、真实素材选摘及个人实践原型。交互示例使用脱敏或虚构数据，不要求平台登录，不自动提交申请或发布内容。
