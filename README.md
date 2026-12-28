@@ -5,7 +5,8 @@
 | 页面 | 在线访问 | 内容 |
 | --- | --- | --- |
 | **个人网页** | [打开个人网页](https://su4339785-gif.github.io/portfolio/) | WorkBuddy 交互式个人简历、教育与实习经历、技能及 PDF 下载 |
-| **作品集** | [打开作品集](https://su4339785-gif.github.io/portfolio/works/#home) | AI 素材评估、工具演示、内容运营与用户增长案例 |
+| **轨道艺术馆作品集** | [打开轨道艺术馆](https://su4339785-gif.github.io/portfolio/works/#home) | 交互式展馆：AIGC 影像质检、AI 工作流和用户运营案例 |
+| **用户运营作品集（原版）** | [打开用户运营作品集](https://su4339785-gif.github.io/portfolio/works/user-operations.html#home) | 原版 AI 素材评估、工具演示、内容运营与用户增长案例 |
 
 ## 项目演示
 
@@ -14,8 +15,8 @@
 | **AI 素材质量评估与生产 Workflow** | [交互评估原型](https://su4339785-gif.github.io/portfolio/works/aigc-strategy.html) | [aigc-strategy.html](./works/aigc-strategy.html) |
 | AI 求职助手 | [交互演示](https://su4339785-gif.github.io/portfolio/job-assistant-demo.html) | [job-assistant-demo.html](./job-assistant-demo.html) |
 | MintDesk 内容运营工作台 | [独立交互演示](https://su4339785-gif.github.io/portfolio/mintdesk-demo.html) | [mintdesk-demo.html](./mintdesk-demo.html) |
-| AIGC 素材评估与生产策略 | [质量评估原型](https://su4339785-gif.github.io/portfolio/works/aigc-strategy.html) · [Seedance 实测](https://su4339785-gif.github.io/portfolio/works/seedance-sample.html) · [历史体验](https://su4339785-gif.github.io/portfolio/works/#aigc-case) | — |
-| 真实运营实践 | [用户运营与增长案例](https://su4339785-gif.github.io/portfolio/works/#ops/study) | — |
+| AIGC 素材评估与生产策略 | [质量评估原型](https://su4339785-gif.github.io/portfolio/works/aigc-strategy.html) · [Seedance 实测](https://su4339785-gif.github.io/portfolio/works/seedance-sample.html) · [历史体验](https://su4339785-gif.github.io/portfolio/works/user-operations.html#aigc-case) | — |
+| 真实运营实践 | [用户运营与增长案例](https://su4339785-gif.github.io/portfolio/works/user-operations.html#ops/study) | — |
 
 ## 演示数据说明
 
