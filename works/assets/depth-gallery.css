@@ -72,3 +72,25 @@ body.inner-mode .bottomline{display:none}
 #hallAside.visible{top:auto;bottom:200px;right:4vw;left:4vw;width:auto;padding:9px 12px;max-height:20vh;overflow:auto}#hallAside h3{font-size:15px;margin:3px 0}#hallAside p{font-size:10px;margin:4px 0}
 }
 @media(prefers-reduced-motion:reduce){#hallCamera,#innerHall{transition:none!important}#hallEnter .walkchev{animation:none}}
+
+/* One single continuous gallery: the older introductory scene is retired, no second room transition. */
+#world{visibility:hidden}
+#innerHall.arrived{transition:none}
+body.single-mode #hallHUD{display:block}
+body.detail-mode #hallHUD,body.detail-mode #hallAside{display:none!important}
+body.single-mode #stage{background:linear-gradient(135deg,#1b192ddb,#161325ea);border-color:#e5cba56b;box-shadow:0 24px 90px #080715aa}
+.landmark{position:absolute;z-index:5;border:0;background:transparent;cursor:pointer;color:#fff0ce;text-shadow:0 2px 10px #000;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;transition:filter .3s}
+.landmark:hover{filter:drop-shadow(0 0 13px #ffde995f)}
+.landmark>span{border:1px solid #e8d1b675;border-radius:20px;padding:5px 12px;background:#231e36d9;font-size:13px;white-space:nowrap}
+.bookland{left:322px;top:82px;width:260px;height:176px}
+.workland{left:606px;top:383px;width:107px;height:105px}
+.workland>span{font-size:9px;padding:3px 7px}
+.work-holo{width:93px;height:52px;padding:5px;border:1px solid #c6ffdf90;border-radius:5px;background:linear-gradient(135deg,#071c2994,#443d6688);box-shadow:0 0 16px #caffd569;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;transform:perspective(200px) rotateY(-9deg)}
+.work-holo small{font:5.7px Georgia,serif;letter-spacing:.04em;color:#c3e6d8}
+.work-holo b{font:8px Georgia,serif;color:#caffdc}
+.work-holo i{display:block;height:1px;width:75%;background:#a9e1c1;box-shadow:0 0 7px #d7ffe0}
+
+.floorwalk{left:766px;top:674px;width:145px;height:99px;justify-content:center}
+.floorwalk i{width:31px;height:31px;border-top:3px solid #ffe8bb;border-left:3px solid #ffe8bb;transform:rotate(45deg);filter:drop-shadow(0 0 8px #ffe4b9);opacity:.9}
+.floorwalk span{font-size:13px}
+#innerHall:not([data-view="overview"]) .floorwalk{display:none}
