@@ -1,0 +1,74 @@
+/* The second chamber is one continuous, camera-mapped exhibition space. */
+#innerHall{position:fixed;inset:0;z-index:4;overflow:hidden;background:#171225;opacity:0;visibility:hidden;transition:opacity .65s,visibility .65s}
+#innerHall.arrived{opacity:1;visibility:visible}
+#hallCamera{position:absolute;width:1672px;height:941px;left:0;top:0;transform-origin:0 0;transition:transform 1.3s cubic-bezier(.18,.72,.18,1);will-change:transform}
+#hallCamera>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.hall-display{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:#151326;color:#f3e9e2;box-shadow:inset 0 0 24px #c5a5ea30;isolation:isolate}
+.hall-display button{border:0;background:none;cursor:pointer;color:inherit;font:inherit}
+.hall-display:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 36px #ffe8ba22;pointer-events:none}
+.hall-display .poster-wall{display:flex;align-items:center;justify-content:center;height:100%;gap:14px;padding:21px;background:radial-gradient(ellipse at top,#434055,#181627 70%)}
+.poster-wall img{width:22%;height:72%;object-fit:contain;filter:drop-shadow(0 6px 7px #0008);border:1px solid #e2cbb755}
+.poster-wall button{width:23%;height:78%;display:flex;flex-direction:column;gap:7px;align-items:center;justify-content:center}
+.poster-wall button img{width:100%;height:86%;object-fit:contain;transition:filter .25s,transform .25s}
+.poster-wall button:hover img{transform:translateY(-6px);filter:drop-shadow(0 8px 12px #ffe6bc66)}
+.poster-wall small{font-size:11px;color:#e6d2b3}
+.hall-display .wall-title{position:absolute;top:9px;left:20px;font:11px Georgia,serif;letter-spacing:.16em;color:#e2c6a9;z-index:2;pointer-events:none}
+.hall-display .wall-caption{position:absolute;bottom:9px;left:20px;color:#d9c7b7;font-size:12px;pointer-events:none}
+.hall-display .hit{position:absolute;inset:0;z-index:4;width:100%;height:100%;border:0;background:transparent}
+.hall-display .hit span{position:absolute;bottom:12px;right:14px;background:#2d233bdd;border:1px solid #f1d0a8a8;padding:8px 14px;border-radius:30px;color:#fce3bb;box-shadow:0 2px 8px #0009}
+.hall-display .hit:hover{background:#e8d0ff15}
+.hall-display .screen-form{height:100%;display:flex;flex-direction:column;background:linear-gradient(140deg,#302d44,#14131f);padding:15px;gap:9px;}
+.screen-form img{width:100%;height:calc((100% - 60px)/2);min-height:0;object-fit:contain;background:#e4e9e4;border:1px solid #e5d0b347}
+.screen-form .smallcaption{font-size:11px;text-align:center;color:#e9d2b2;line-height:1.2}
+.screen-form .comparetitle{font:15px/1.3 var(--serif);text-align:center;color:#f0dece;margin:0}
+.screen-cinema{height:100%;display:grid;grid-template-columns:1fr 1.05fr .72fr;gap:13px;padding:23px;background:radial-gradient(ellipse at 48% 50%,#42394a,#171628 72%);align-items:center}
+.screen-cinema .lead{display:flex;flex-direction:column;gap:8px;align-items:flex-start;min-width:0}
+.screen-cinema .lead em{font:12px Georgia,serif;color:#e5c39c;letter-spacing:.13em;font-style:normal}
+.screen-cinema .lead h2{font:25px/1.2 var(--serif);margin:0;color:#f9ecd6;font-weight:400}
+.screen-cinema .lead p{color:#d5c9d2;font-size:13px;margin:0;line-height:1.5}
+.screen-cinema .lead button{margin-top:4px;border-bottom:1px solid #e2bc8a;color:#f2d4a7;padding-bottom:4px;font-size:12px;text-align:left}
+.screen-cinema video,.screen-cinema .still{width:100%;height:365px;object-fit:contain;background:#090a13;display:block;box-shadow:0 0 22px #f0e3ff19}
+.screen-cinema .film-list{display:flex;flex-direction:column;gap:6px;min-width:0}
+.film-list button{display:flex;align-items:center;gap:7px;text-align:left;font-size:11px;line-height:1.2;padding:4px!important;min-height:49px;border:1px solid transparent!important}
+.film-list button.on{border-color:#e9c394!important;background:#e9c39418!important;color:#fff3d7}
+.film-list img{width:51px;height:47px;object-fit:cover;border-radius:2px}
+.graphic-reading{height:100%;display:grid;grid-template-columns:1.2fr .8fr;gap:15px;padding:18px;background:radial-gradient(ellipse at 30% 40%,#4a4057,#1b1928 74%);align-items:center}
+.graphic-reading .page-view{height:100%;min-height:0;width:100%;object-fit:contain;display:block}
+.graphic-reading .read-info{min-width:0;display:flex;flex-direction:column;gap:10px}
+.graphic-reading h3{font:20px/1.35 var(--serif);margin:0;color:#f1d7b7}
+.graphic-reading p{font:12px/1.6 var(--sans);margin:0;color:#ddd0df}
+.graphic-reading .page-nav{display:flex;justify-content:space-between;gap:5px;align-items:center}
+.graphic-reading button{border-bottom:1px solid #cbb59a;padding:6px 0;color:#f1d8b2;font-size:11px}
+.graphic-reading button:disabled{opacity:.3}
+#hallEnter{position:absolute;left:43%;top:72%;width:17%;height:15%;z-index:5;background:none;border:0;color:#fff0d1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-shadow:0 1px 8px #2d1d3d}
+#hallEnter .walkchev{font:38px/1 Georgia,serif;filter:drop-shadow(0 0 12px #ffe3b8);animation:walkglow 1.8s infinite ease-in-out}
+#hallEnter span:last-child{font-size:12px;padding:5px 13px;background:#211a2bc0;border-radius:30px;border:1px solid #f1d8b279}
+@keyframes walkglow{0%,100%{transform:translateY(4px);opacity:.65}50%{transform:translateY(-5px);opacity:1}}
+#hallHUD{position:fixed;z-index:9;left:0;right:0;bottom:0;padding:16px 3.5vw 22px;background:linear-gradient(transparent,#100d1bdd 25%,#100d1bf7);display:none;pointer-events:none}
+body.inner-mode #hallHUD{display:block}
+body.inner-mode .bottomline{display:none}
+#hallHUD .hudrow{display:flex;align-items:end;justify-content:space-between;gap:20px;pointer-events:auto}
+#hallHUD .position{color:#c9b4db;font:10px Georgia,serif;letter-spacing:.2em;margin-bottom:5px}
+#hallHUD h2{font:24px/1.1 var(--serif);margin:0 0 5px;color:#f4dfc5}
+#hallHUD p{color:#d6cbdc;margin:0;font-size:12px;max-width:600px}
+.hall-controls{display:flex;gap:7px;align-items:center}
+.hall-controls button,#hallHUD .selectline button{border:1px solid #d9c4e24f;background:#1d192ccc;color:#f0dec9;padding:9px 13px;border-radius:25px;font-size:12px;white-space:nowrap;backdrop-filter:blur(10px)}
+.hall-controls button:hover,.hall-controls button.active,#hallHUD .selectline button.active{border-color:#edc99f;background:#584251;color:#fff2d8}
+#hallHUD .selectline{display:flex;justify-content:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;pointer-events:auto}
+#hallHUD .selectline:empty{display:none}
+#hallHUD .selectline button{font-size:11px}
+#hallAside{position:fixed;z-index:9;display:none;top:22%;right:4vw;width:min(24vw,320px);padding:18px 20px;color:#e6dbe4;background:linear-gradient(135deg,#201a2ce8,#14111fdf);border-top:1px solid #e7c9a6;box-shadow:0 25px 70px #0006;backdrop-filter:blur(16px)}
+#hallAside.visible{display:block}
+#hallAside small{font:10px Georgia,serif;letter-spacing:.16em;color:#e2c5a1}
+#hallAside h3{font:21px/1.3 var(--serif);color:#f5e4cf;margin:8px 0}
+#hallAside p{font-size:12px;margin:8px 0;line-height:1.65}
+#hallAside b{color:#e3c7a8;font-weight:600}
+#hallAside button{border:0;border-bottom:1px solid #e2c39c;background:none;color:#f3d3ab;padding:6px 0;font-size:12px}
+#hallEnter:focus-visible,.hall-display button:focus-visible{outline:2px solid #ffe6c5;outline-offset:-3px}
+#innerHall:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 110px #0c0b1780;background:linear-gradient(180deg,#0a081d42,transparent 20%,transparent 68%,#100c2540)}
+@media(max-width:760px){
+#hallEnter{left:39%;width:24%;top:70%;height:25%}#hallEnter .walkchev{font-size:22px}#hallEnter span:last-child{font-size:9px;padding:3px 7px}
+#hallHUD{padding:12px 4vw 18px}#hallHUD .hudrow{align-items:start;flex-direction:column;gap:10px}#hallHUD h2{font-size:19px}#hallHUD p{font-size:11px}#hallHUD .selectline{justify-content:start;gap:5px;margin-bottom:8px}#hallHUD .selectline button,.hall-controls button{padding:7px 9px;font-size:10px}
+#hallAside.visible{top:auto;bottom:200px;right:4vw;left:4vw;width:auto;padding:9px 12px;max-height:20vh;overflow:auto}#hallAside h3{font-size:15px;margin:3px 0}#hallAside p{font-size:10px;margin:4px 0}
+}
+@media(prefers-reduced-motion:reduce){#hallCamera,#innerHall{transition:none!important}#hallEnter .walkchev{animation:none}}
