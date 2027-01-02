@@ -6,7 +6,7 @@ for(const sample of samples){if(sample.id==='01'){sample.title='运动鞋 · 初
 const el=(tag,attrib={},html='')=>{let e=document.createElement(tag);Object.entries(attrib).forEach(([k,v])=>e.setAttribute(k,v));e.innerHTML=html;return e};
 const oldFly=fly,oldHome=home;
 const $g=(id)=>document.getElementById(id);
-D.studio=D.studio.replaceAll('产品质感探索','运动鞋 · 初版（迭代记录）').replaceAll('多角度运动鞋','运动鞋 · 优化版');
+
 const ghLink=el('a',{href:'https://github.com/su4339785-gif',class:'navbtn github-profile',target:'_blank',rel:'noopener noreferrer','aria-label':'打开我的 GitHub 主页'},'GitHub 主页');document.querySelector('.headnav').insertBefore(ghLink,$g('fast'));
 const hall=el('div',{id:'innerHall','aria-label':'轨道艺术馆','aria-hidden':'true'});
 const cam=el('div',{id:'hallCamera'},'<img src="./assets/inner-gallery.webp" alt="连续开放的轨道艺术馆、浮空书卷、工作台、图文墙、创意实验台与影像大屏">');
@@ -40,7 +40,7 @@ function paintLeft(){let s=screens.left;
 }
 function turnPage(n){if(postIndex<0)return;pageIndex=Math.max(0,Math.min(posts[postIndex].pages.length-1,pageIndex+n));paintLeft();hudUpdate()}
 function paintForm(){let p=pairs[pairIndex],s=screens.front;s.node.innerHTML='<div class="screen-form"><p class="comparetitle">FORM 01 / '+htmlEsc(p.label)+'</p><img src="'+p.a+'" alt="'+htmlEsc(p.before)+'"><div class="smallcaption">'+htmlEsc(p.before)+'</div><img src="'+p.b+'" alt="'+htmlEsc(p.after)+'"><div class="smallcaption">'+htmlEsc(p.after)+'</div></div>';if(focus!=='front')addHit('front')}
-function openShoeIteration(){openStudio();const frame=$g('studioFrame');frame.srcdoc=D.studio.replace("let active='03',busy=false","let active='01',busy=false")}
+function openShoeIteration(){openStudio('01')}
 function paintRight(auto=false,seek=null){let s=screens.right,p=films[filmIndex];s.node.innerHTML='<div class="screen-cinema"><div class="lead"><em>'+(filmIndex===0?'FORM 01 / ORIGINAL':p.id==='01'?'SEEDANCE / 初版 · 迭代记录':p.id==='02'?'SEEDANCE / 优化版':'SEEDANCE / REAL GENERATION')+'</em><h2>'+htmlEsc(p.title)+'</h2><p>'+htmlEsc(p.review)+'</p><p>'+p.duration.toFixed(2)+' 秒 · '+p.width+' × '+p.height+'</p>'+(filmIndex===0?'<button id="goReview">走进创意实验台 ↗</button>':'<button id="goReview">完整素材质检 ↗</button>')+(p.id==='02'?'<button id="showShoeIteration" style="font-size:11px;opacity:.8">初版 · 提示词迭代记录 ↗</button>':'')+'</div>'+(focus==='right'?'<video id="hallVideo" controls playsinline muted preload="metadata" poster="'+p.poster+'" src="'+p.preview+'"></video>':'<img class="still" src="'+p.poster+'" alt="'+htmlEsc(p.title)+'">')+'<div class="film-list">'+films.map((f,i)=>'<button data-film-index="'+i+'" class="'+(i===filmIndex?'on':'')+'"><img src="'+f.thumb+'" alt=""><span>'+htmlEsc(f.title)+'</span></button>').join('')+'</div></div>';
  s.node.querySelectorAll('[data-film-index]').forEach(b=>b.onclick=()=>{filmIndex=+b.dataset.filmIndex;paintRight();hudUpdate()});$g('goReview').onclick=()=>{if(filmIndex===0)approach('front');else openStudio()};if($g('showShoeIteration'))$g('showShoeIteration').onclick=openShoeIteration;if(focus!=='right')addHit('right');else{let v=$g('hallVideo');if(seek!==null)v.addEventListener('loadedmetadata',()=>{v.currentTime=Math.min(seek,v.duration-.03);if(auto)v.play().catch(()=>{})},{once:true});else if(auto)v.play().catch(()=>{});}
 }
@@ -84,8 +84,8 @@ function visitLandmark(which){
 function displayDetail(which){detailOpen=true;document.body.classList.add('detail-mode');oldFly(which);room='hall';$g('nextWork').textContent='继续参观';$g('footerLink').textContent='继续参观';}
 function goBack(){if(detailOpen){dismissDetail();hudUpdate();return}approach('overview')}
 function leave(){approach('overview')}
-fly=function(which){if(['cinema','form','graphics'].includes(which)){const map={cinema:'right',form:'front',graphics:'left'};if(which==='cinema')filmIndex=0;approach(map[which]);return}if(which in landmarks){visitLandmark(which);return}if(which==='fast'){dismissDetail();displayDetail('fast');return}};
-home=function(){if(detailOpen){dismissDetail();hudUpdate()}else approach('overview')};
+fly=function(which){if(['cinema','form','graphics'].includes(which)){const map={cinema:'right',form:'front',graphics:'left'};if(which==='cinema')filmIndex=0;approach(map[which]);return}if(which in landmarks){visitLandmark(which);return}if(which==='fast'){dismissDetail();displayDetail('fast');history.replaceState(null,'','#fast');return}};
+home=function(){if(detailOpen){dismissDetail();hudUpdate();hashFor(focus)}else approach('overview')};
 $g('returnGallery').onclick=()=>approach('overview');$g('returnGallery').textContent='回到主光轨';$g('closeRoom').onclick=home;$g('nextWork').onclick=$g('footerLink').onclick=()=>{dismissDetail();approach('overview')};
 hud.querySelectorAll('[data-turn]').forEach(b=>b.onclick=()=>{let d=b.dataset.turn;if(d==='back')goBack();else approach(d)});
 document.addEventListener('keydown',e=>{if(detailOpen||['INPUT','SELECT','TEXTAREA','VIDEO'].includes(e.target.tagName)||!$g('fullStudio').hidden)return;if(loc==='inner'){if(e.key==='ArrowLeft'){e.preventDefault();approach('left')}else if(e.key==='ArrowRight'){e.preventDefault();approach('right')}else if(e.key==='ArrowUp'||e.key==='w'){e.preventDefault();approach('front')}else if(e.key==='ArrowDown'||e.key==='s'){e.preventDefault();goBack()}}else if(!room&&(e.key==='ArrowUp'||e.key==='w')){e.preventDefault();begin()}});
@@ -93,14 +93,28 @@ let swipe=null;hall.addEventListener('pointerdown',e=>{if(e.target.closest('butt
 let wheelTime=0;window.addEventListener('wheel',e=>{if(detailOpen||e.target.closest('video,button,#hallAside,#stage,#fullStudio')||Math.abs(e.deltaY)<20||Date.now()-wheelTime<1400)return;if(loc==='lobby'&&!room&&e.deltaY>0){wheelTime=Date.now();begin()}else if(loc==='inner'){wheelTime=Date.now();if(e.deltaY>0)approach('front');else goBack()}},{passive:true});
 window.addEventListener('resize',()=>{if(loc==='inner'){cam.style.transition='none';move(focus);requestAnimationFrame(()=>cam.style.transition='')}});
  // Keep the mentor's direct access and ensure the quick-view first card is the actual featured film.
-const oldFast=renderFast;renderFast=function(){oldFast();lab.querySelector('[data-film="0"]')?.remove();const heading=lab.querySelector('.fastmedia h3');if(heading)heading.textContent='SELECTED VIDEO WORKS / 3 条 Seedance 展示 + FORM 01';lab.querySelectorAll('[data-film]').forEach(b=>b.onclick=()=>{filmIndex=films.findIndex(f=>f.id===samples[+b.dataset.film].id);approach('right')});};
+renderFast=function(){
+const qualitySample=samples.find(x=>x.id==='03')||samples[0];
+lab.innerHTML=`<section class="fast-evidence" aria-label="30秒精选案例">
+  <header class="fast-lead"><div><div class="sectionlabel">AI PRODUCT & USER OPERATIONS</div><h2>纪淑媛 · 从用户需求到真实交付</h2><p>湖南大学公共管理硕士（2028 届）<span> · 即刻到岗 · 每周全勤 · 6 个月</span></p></div>
+  <div class="fast-main-metrics" aria-label="关键证据"><div><b>189</b><small>资料累计成交份数</small></div><div><b>400+</b><small>达人合作项目（含复投）</small></div><div><b>4 / 36</b><small>真实样片 / 证据帧</small></div></div></header>
+  <div class="fast-case-grid">
+    <a class="fast-case study" href="./user-operations.html#ops/study"><div class="fast-case-main"><div class="case-eyebrow">USER OPERATIONS</div><h3>真实用户与私域转化</h3><p>发现备考需求，自主制作资料，用内容获客；整理售前 FAQ，持续按反馈补充内容。</p><span class="fast-result">累计成交 189 份，仍在运营</span><span class="fast-case-cta">查看真实运营案例</span></div><div class="case-workflow" aria-hidden="true"><i>小红书获客</i><i>微信咨询</i><i>成交与交付</i><i>反馈更新</i></div></a>
+    <a class="fast-case job" href="./user-operations.html#case-job"><div class="fast-case-main"><div class="case-eyebrow">AI PRODUCT</div><h3>AI 求职助手</h3><p>定位双栏 JD 导入失败，复现异常，补充导入路径与字段复制，验证迭代。</p><span class="fast-result">个人工具 · 从问题到产品</span><span class="fast-case-cta">阅读项目及体验 Demo</span></div><div class="case-visual"><img src="./assets/job-overview.webp" alt="AI 求职助手公开演示界面"><small>公开演示 · 示例数据</small></div></a>
+    <a class="fast-case creators" href="./user-operations.html#ops/creators"><div class="fast-case-main"><div class="case-eyebrow">CREATOR OPERATIONS</div><h3>品牌创作者合作</h3><p>按品牌客群筛选与邀约达人，跟进 Brief、交付、内容复盘，调整拍摄要求。</p><span class="fast-result">400+ 项目（含复投）</span><span class="fast-case-cta">查看合作链路</span></div><div class="creator-proof" aria-label="50+条跟进内容浏览量过万"><strong>50+</strong><span>条跟进内容<br>浏览量过万</span></div></a>
+    <a class="fast-case material" href="./aigc-strategy.html"><div class="fast-case-main"><div class="case-eyebrow">AIGC QUALITY</div><h3>素材生产与质检实验室</h3><p>4 条真实生成样片，36 张抽样画面，分层技术预检与人工视觉复核。</p><span class="fast-result">24.17 秒 · 本批技术扫描实测</span><span class="fast-case-cta">体验交互质检实验室</span></div><div class="case-visual material-visual"><img src="${htmlEsc(qualitySample.poster)}" alt="真实生成样片画面"><small>个人实验 · 未正式投放</small></div></a>
+  </div>
+  <footer class="fast-extra"><span>更多可探索作品</span><button data-fast="archive">经历与用户洞察</button><button data-fast="workflow">AI 工作台</button><button data-fast="form">FORM 01 创意迭代</button><button data-fast="graphics">小红书图文</button><button data-fast="cinema">影像展厅</button><a href="../">个人主页与简历</a></footer>
+</section>`;
+lab.querySelectorAll('[data-fast]').forEach(b=>b.onclick=()=>fly(b.dataset.fast));
+};
 // All three actual public workflow demos share the single AI exhibit.
 let workChoice=0;
 renderWorkflow=function(){
  lab.innerHTML='<div class="workroom"><div class="switcher workflow-three" role="tablist" aria-label="AI 工作台项目"><button data-wf="0" role="tab">AIGC 素材审核 Workflow</button><button data-wf="1" role="tab">AI 求职助手</button><button data-wf="2" role="tab">MintDesk 内容工作台</button><a class="work-strategy" href="./aigc-strategy.html" target="_blank" rel="noopener noreferrer">素材生产策略原型 ↗</a></div><iframe sandbox="allow-scripts allow-downloads" id="workflowDemoFrame" title="公开交互工作台"></iframe><div class="demo-note" id="wfNote"></div></div>';
  const tabs=lab.querySelectorAll('[data-wf]'),frame=$g('workflowDemoFrame');
- function select(n){workChoice=n;tabs.forEach(b=>{const on=+b.dataset.wf===n;b.classList.toggle('sel',on);b.setAttribute('aria-selected',String(on))});frame.title=['AIGC 真实素材质检工作台','AI 求职助手公开交互演示','MintDesk 内容工作台公开交互演示'][n];frame.srcdoc=n===0?D.studio:D.demos[n-1];$g('wfNote').textContent=['真实 Seedance 样片 · 自动技术预检与人工质检观察；反馈演练使用示例数据。','公开模拟示例数据；不读取个人投递记录，不自动投递。','公开模拟示例数据；不自动发布。'][n]}
+ function select(n){workChoice=n;tabs.forEach(b=>{const on=+b.dataset.wf===n;b.classList.toggle('sel',on);b.setAttribute('aria-selected',String(on))});frame.title=['AIGC 真实素材质检工作台','AI 求职助手公开交互演示','MintDesk 内容工作台公开交互演示'][n];if(n===0){frame.srcdoc=studioWait;loadStudio().then(html=>{if(workChoice===0&&frame.isConnected&&$g('workflowDemoFrame')===frame)frame.srcdoc=html}).catch(()=>{if(workChoice===0&&frame.isConnected)frame.srcdoc=studioFail})}else frame.srcdoc=D.demos[n-1];$g('wfNote').textContent=['真实 Seedance 样片 · 自动技术预检与人工质检观察；反馈演练使用示例数据。','公开模拟示例数据；不读取个人投递记录，不自动投递。','公开模拟示例数据；不自动发布。'][n]}
  tabs.forEach(b=>b.onclick=()=>select(+b.dataset.wf));select(workChoice)
 };
-const initial=location.hash.slice(1);begin(({hall:'overview',cinema:'right',form:'front',graphics:'left'})[initial]||'overview',true);
+const initial=location.hash.slice(1);begin(({hall:'overview',cinema:'right',form:'front',graphics:'left'})[initial]||'overview',true);if(initial==='fast')fly('fast');
 })();

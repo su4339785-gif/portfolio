@@ -382,6 +382,45 @@ body.no-motion .slide.fx{animation:none}
 .slide.on[data-i="4"] .skills{flex:1;align-content:stretch}
 .slide.on[data-i="4"] .skills .card{display:flex;flex-direction:column;justify-content:center}
 
+
+/* 招聘视角的首页：保留薄巧原色，实际案例成为视觉焦点。 */
+.cover-hr{grid-template-columns:minmax(0,1.17fr) minmax(0,.83fr);gap:clamp(22px,4vw,52px)}
+.hr-kicker{font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--mint-deep);margin-bottom:8px}
+.hr-intro .en{font-size:14px}
+.cover .hr-title{font-size:clamp(26px,3vw,42px);font-weight:550;line-height:1.35;letter-spacing:-.025em;color:var(--ink);margin:18px 0 11px}
+.hr-intro .line{font-size:16px;line-height:1.75;max-width:530px}
+.hr-meta{display:flex;gap:4px 12px;flex-wrap:wrap;margin:17px 0 19px;color:var(--mint-deep);font-size:13px}
+.hr-meta span{display:block}
+.hr-actions{display:flex;flex-wrap:wrap;gap:9px}
+.hr-actions .dlbtn{padding:11px 18px;font-size:14px;font-weight:600}
+.hr-actions .main-portfolio{background:var(--mint-deep);box-shadow:0 7px 18px rgba(59,94,76,.15)}
+.selected-cases{padding:20px 19px;box-shadow:0 12px 36px #62452b0b}
+.selected-cases h3{font-size:21px;font-weight:550;line-height:1.4;color:var(--ink);margin:2px 0 12px}
+.case-row{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:92px}
+.case-row>span:nth-child(2){min-width:0;display:flex;flex-direction:column;gap:3px}
+.case-row b{font-size:15px;line-height:1.4;font-weight:600}
+.case-row small{font-size:12px;line-height:1.5;color:var(--muted)}
+.case-row img,.case-indicator{width:76px;height:64px;border:1px solid var(--line);border-radius:7px;object-fit:cover;background:#eaf0e7}
+.case-indicator{display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.15;color:var(--mint-deep);gap:4px}
+.case-indicator strong{font:25px Georgia,serif}
+.case-indicator small{font-size:10px;color:var(--mint-deep)}
+.ai-indicator{background:var(--choc-wash);color:var(--choc-deep)}
+.ai-indicator small{color:var(--choc)}
+.case-open{font-size:12px;color:var(--mint-deep);white-space:nowrap}
+.case-row:hover b,.case-row:focus-visible b{text-decoration:underline;text-underline-offset:4px;color:var(--mint-deep)}
+.hr-education{margin:9px 0 0;padding-top:11px;border-top:1px solid var(--line);font-size:12px;color:var(--choc);line-height:1.6}
+.hr-nums a{text-decoration:none;color:inherit;transition:border-color .18s,background .18s}
+.hr-nums a:hover,.hr-nums a:focus-visible{border-color:var(--mint-2);background:#F0F6F0}
+.hr-nums .num .l{font-size:13px;line-height:1.55}
+.hr-actions a:focus-visible,.case-row:focus-visible,.hr-nums a:focus-visible{outline:2px solid var(--mint-deep);outline-offset:3px}
+@media(max-height:760px) and (min-width:821px){
+  .cover .hr-title{font-size:30px;margin:10px 0 8px}.hr-intro .line{font-size:14px}.hr-meta{margin:10px 0 12px}.selected-cases{padding:13px 16px}.case-row{min-height:72px;padding:9px 0}.case-row img,.case-indicator{height:50px}.case-indicator strong{font-size:22px}.hr-education{margin-top:5px;padding-top:7px}.hr-actions .dlbtn{padding:8px 16px}
+}
+@media(max-width:820px){
+  .cover-hr{grid-template-columns:1fr;gap:18px;align-items:start}.cover .hr-title{font-size:30px;margin:14px 0 9px}.hr-intro .line{font-size:15px}.hr-meta{font-size:13px;margin:12px 0 15px}.hr-actions .dlbtn{font-size:13px;padding:10px 14px}.selected-cases{padding:15px}.case-row{grid-template-columns:70px 1fr auto;min-height:78px;gap:10px;padding:10px 0}.case-row img,.case-indicator{width:70px;height:55px}.hr-nums .num .l{font-size:12px}
+}
+@media print{.hr-actions{display:none!important}.hr-meta{margin:5px 0}.cover .hr-title{font-size:17px;margin:5px 0}.hr-intro .line{font-size:11px}.hr-kicker{font-size:11px}.hr-nums .num .l{font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -414,47 +453,56 @@ body.no-motion .slide.fx{animation:none}
           <div class="eng">EXPERIENCE · SKILLS · TIMELINE · CONTACT</div>
         </div>
 
-        <div class="cover-mid">
-          <div>
+        <div class="cover-mid cover-hr">
+          <div class="hr-intro">
+            <div class="hr-kicker">AI 产品运营 · 用户运营 · 增长</div>
             <h1>纪淑媛</h1>
             <div class="en">Shuyuan Ji</div>
-            <div class="pills">
-              <span class="pill">湖南大学 · 公共管理学硕士（2028 届）</span>
-              <span class="pill">即刻到岗 · 每周全勤</span>
-              <span class="pill c">可长期实习 · 可异地驻场</span>
+            <h2 class="hr-title">把用户需求变成<br>可落地的运营与产品方案。</h2>
+            <p class="line">从内容获客、创作者合作、活动交付，到 AI 工具设计与素材质检。我用真实的运营反馈和可操作的原型验证想法。</p>
+            <div class="hr-meta" aria-label="教育背景与实习状态">
+              <span>湖南大学 · 公共管理硕士（2028 届）</span>
+              <span>即刻到岗 · 每周全勤 · 可实习 6 个月</span>
             </div>
-            <p class="line">把内容创意、AI 素材生产与用户反馈连成可迭代的流程。<br>
-              做过票星球信息流素材与达人内容复盘；体验四款 AI 视频工具，借助 Codex 搭建个人工作流。</p>
-          </div>
-          <div class="info-card">
-            <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.9 7.1L21 12l-7.1 1.9L12 22l-1.9-8.1L3 12l7.1-2.9z"/></svg>
-            <p class="op">OPEN TO INTERNSHIP</p>
-            <p class="ttl">实习状态</p>
-            <div class="kv">
-              <div>即刻到岗 · 每周全勤</div>
-              <div>可连续实习 6 个月</div>
-              <div>可接受长期异地线下驻场</div>
-            </div>
-            <p class="ttl">基本信息</p>
-            <div class="kv">
-              <div>湖南大学 · 公共管理学硕士（2028 届）</div>
-              <div>CET-6 523 · 普通话二级甲等</div>
-              <div>华东理工大学本科 · 上海交大汉语言辅修</div>
+            <div class="hr-actions">
+              <a class="dlbtn main-portfolio" href="./works/#fast">30 秒查看精选案例</a>
+              <a class="dlbtn ghost" href="./works/#home">探索轨道艺术馆</a>
             </div>
           </div>
+          <aside class="info-card selected-cases" aria-label="精选案例">
+            <p class="op">SELECTED CASES</p>
+            <h3>从真实问题出发</h3>
+            <a class="case-row" href="./works/user-operations.html#ops/study">
+              <div class="case-indicator"><strong>189</strong><small>累计成交份数</small></div>
+              <span><b>独立用户运营</b><small>获客、咨询、交付与反馈更新</small></span>
+              <span class="case-open">查看</span>
+            </a>
+            <a class="case-row" href="./works/user-operations.html#case-job">
+              <img src="./works/assets/job-overview.webp" alt="AI 求职助手公开演示" loading="lazy">
+              <span><b>AI 求职助手</b><small>个人需求、体验问题与迭代回归</small></span>
+              <span class="case-open">查看</span>
+            </a>
+            <a class="case-row" href="./works/aigc-strategy.html">
+              <div class="case-indicator ai-indicator"><strong>4 / 36</strong><small>样片 / 证据帧</small></div>
+              <span><b>AIGC 素材质检实验室</b><small>技术预检、创意复核与迭代</small></span>
+              <span class="case-open">查看</span>
+            </a>
+            <p class="hr-education">华东理工大学本科 · 上海交通大学汉语言文学跨校辅修</p>
+          </aside>
         </div>
 
         <div class="cover-bottom">
-          <div class="nums">
-            <div class="num"><div class="n">7–8</div><div class="l">日均信息流视频<br>投放素材制作</div></div>
-            <div class="num"><div class="n">4</div><div class="l">AI 视频工具体验<br>3 款成片对比</div></div>
-            <div class="num"><div class="n">400<small>+</small></div><div class="l">达人合作项目（含复投）<br>创意 Brief 与交付</div></div>
-            <div class="num"><div class="n">189</div><div class="l">份自主成交<br>内容变现闭环</div></div>
+          <div class="nums hr-nums" aria-label="真实经历证据">
+            <a class="num" href="./works/user-operations.html#ops/study"><div class="n">189</div><div class="l">学习资料累计成交份数<br>用户需求与私域转化</div></a>
+            <a class="num" href="./works/user-operations.html#ops/creators"><div class="n">400<small>+</small></div><div class="l">跟进达人合作项目（含复投）<br>50+ 条跟进内容浏览破万</div></a>
+            <a class="num" href="./works/user-operations.html#ops/growth"><div class="n">7–8</div><div class="l">日均信息流视频素材 / 条<br>参与点击与转化复盘</div></a>
+            <a class="num" href="./works/user-operations.html#ops/event"><div class="n">78</div><div class="l">独立对接复赛选手 / 人<br>跨方沟通与现场执行</div></a>
           </div>
-          <div class="dlbar">
-            <span class="lab">↓ 简历下载 · PDF</span>
-            <button class="dlbtn" type="button" data-dl="zh">↓ 中文简历 · 单页 A4 PDF</button>
-            <a class="dlbtn ghost" href="./works/#work/aigc">AI 素材评估作品 ↗</a><a class="dlbtn ghost" href="./works/#home">全部作品 ↗</a>
+          <div class="dlbar hr-download">
+            <span class="lab">简历与详细经历</span>
+            <button class="dlbtn" type="button" data-dl="zh">下载中文简历 PDF</button>
+            <a class="dlbtn ghost" href="./works/user-operations.html#home">查看全部运营案例</a>
+            <a class="dlbtn ghost" href="./works/aigc-strategy.html">体验素材质检实验室</a>
           </div>
         </div>
       </div>
